@@ -1,0 +1,5 @@
+const CACHE='kaizen-v81-neko';
+const CORE=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async c=>{await c.add(new Request('./index.html',{cache:'reload'}));await Promise.allSettled(CORE.slice(1).map(url=>c.add(new Request(url,{cache:'reload'}))));await self.skipWaiting()})));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kaizen-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const req=event.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;if(req.mode==='navigate'){event.respondWith(fetch(req,{cache:'no-store'}).then(r=>r.ok?r:Promise.reject(new Error('navigation'))).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return}event.respondWith(caches.open(CACHE).then(c=>c.match(req).then(r=>r||fetch(req))))});
