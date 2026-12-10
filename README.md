@@ -1,4 +1,4 @@
-# KAIZEN 8.2 · Neko Edition
+# KAIZEN 9.0 · Neko Edition
 PWA en español, sin librerías externas, sin cuentas, sin servidor de datos y sin analítica.
 
 ## Actualización por GitHub Pages
@@ -31,3 +31,7 @@ Pruebas simuladas de inicio: migración, apertura de datos existentes, IndexedDB
 
 ## Corrección 8.2
 Se ha corregido la colisión del nombre de la función top con la propiedad reservada window.top. Todo el código de la aplicación se ejecuta en una función privada. Se actualiza el hash CSP y la versión de caché. Los datos se mantienen en el mismo IndexedDB.
+
+## Versión 9.0 — Rediseño visual
+Base: versión 8.2. Se mantiene la lógica, layout y base IndexedDB. Nuevos estilos, mascota de Twemoji adaptada y animada, iconos de instalación y caché v90. Véase CREDITS.md para atribución.
+Validación de esta edición: sintaxis JS y hashes CSP; pruebas visuales con Chromium mediante modo temporal de la aplicación (el servidor HTTP local está bloqueado por el entorno). La persistencia real, caché offline y actualización sobre Android/GitHub Pages no se han probado en este entorno. Exporta una copia privada antes de actualizar y no borres los datos del sitio.
